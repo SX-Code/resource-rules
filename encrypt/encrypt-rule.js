@@ -26,11 +26,13 @@ function makeEnvelope(rule) {
 
     const env = {
         id: rule.id,
+        api: rule.api,
         name: rule.name,
         category: rule.category,
         type: rule.type,
         version: rule.version,
     };
+    if (typeof rule.enabled === 'boolean') env.enabled = rule.enabled;
     if (rule.remark) env.remark = rule.remark;
 
     env.rsaKey = rsaKey.toString('base64');

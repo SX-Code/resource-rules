@@ -26,6 +26,7 @@ function makeEnvelope(rule) {
     type: rule.type,
     version: rule.version,
   };
+  if (typeof rule.enabled === 'boolean') env.enabled = rule.enabled;
   if (rule.remark) env.remark = rule.remark;
 
   env.rsaKey = rsaKey.toString('base64');
